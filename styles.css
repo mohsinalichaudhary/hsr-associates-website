@@ -6,22 +6,23 @@
 :root {
   /* Surfaces */
   --bg-page: #ffffff;
-  --bg-subtle: #f6f6f5;
-  --bg-muted: #efefed;
+  --bg-subtle: #f5f7fa;
+  --bg-muted: #eaeff5;
 
   /* Ink */
-  --ink-primary: #111111;
-  --ink-secondary: #52524f;
-  --ink-muted: #73736f;
+  --ink-primary: #0f1b2d;
+  --ink-secondary: #465060;
+  --ink-muted: #687385;
 
   /* HSR Brand Colors (from official business card) */
   --brand-navy: #183561;
   --brand-navy-dark: #102546;
   --brand-red: #c4242b;
+  --brand-red-dark: #a31b21;
 
   /* Structural Borders */
-  --border-light: #e8e8e5;
-  --border-strong: #cfcfcc;
+  --border-light: #e2e7ef;
+  --border-strong: #c8d1de;
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -162,14 +163,25 @@ h1, h2, h3, h4 {
 }
 
 .btn-primary {
-  background-color: var(--ink-primary);
+  background-color: var(--brand-navy);
   color: #ffffff;
-  border: 1px solid var(--ink-primary);
+  border: 1px solid var(--brand-navy);
 }
 
 .btn-primary:hover {
-  background-color: var(--brand-navy);
-  border-color: var(--brand-navy);
+  background-color: var(--brand-navy-dark);
+  border-color: var(--brand-navy-dark);
+}
+
+.btn-crimson {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  border: 1px solid var(--brand-red);
+}
+
+.btn-crimson:hover {
+  background-color: var(--brand-red-dark);
+  border-color: var(--brand-red-dark);
 }
 
 .btn-navy {
@@ -292,10 +304,14 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
+.site-header .header-actions .btn {
+  border-radius: var(--radius-pill);
+}
+
 .header-phone {
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--ink-primary);
+  color: var(--brand-navy);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -305,7 +321,7 @@ h1, h2, h3, h4 {
 }
 
 .header-phone:hover {
-  color: var(--brand-navy);
+  color: var(--brand-red);
 }
 
 .mobile-menu-btn {
@@ -351,14 +367,23 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   Subpage Editorial Header & Breadcrumbs
+   Subpage Branded Architectural Header & Breadcrumbs
    ========================================================================== */
 .page-header {
-  padding-top: clamp(2.75rem, 5vw, 4.25rem);
-  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
-  border-bottom: 1px solid var(--border-light);
+  padding-top: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+  border-bottom: 3px solid var(--brand-red);
   margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
-  background-color: #ffffff;
+  background: linear-gradient(135deg, #102546 0%, #183561 68%, #1e4175 100%);
+  color: #ffffff;
+}
+
+.page-header .eyebrow {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.page-header .eyebrow-dot {
+  background-color: #f0444b;
 }
 
 .breadcrumb {
@@ -367,12 +392,17 @@ h1, h2, h3, h4 {
   gap: 0.5rem;
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--ink-muted);
-  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1.15rem;
+}
+
+.breadcrumb a {
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .breadcrumb a:hover {
-  color: var(--brand-navy);
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .page-header-grid {
@@ -388,11 +418,12 @@ h1, h2, h3, h4 {
   letter-spacing: -0.03em;
   font-weight: 600;
   margin-top: 0.6rem;
+  color: #ffffff;
 }
 
 .page-lead {
   font-size: 0.98rem;
-  color: var(--ink-secondary);
+  color: rgba(255, 255, 255, 0.86);
   line-height: 1.65;
   max-width: 46ch;
   justify-self: end;
@@ -660,9 +691,14 @@ h1, h2, h3, h4 {
 }
 
 .page-home .site-header.is-scrolled .header-cta-pill {
-  background-color: var(--ink-primary);
+  background-color: var(--brand-navy);
   color: #ffffff;
-  border-color: var(--ink-primary);
+  border-color: var(--brand-navy);
+}
+
+.page-home .site-header.is-scrolled .header-cta-pill:hover {
+  background-color: var(--brand-navy-dark);
+  border-color: var(--brand-navy-dark);
 }
 
 /* ==========================================================================
@@ -914,8 +950,8 @@ h1, h2, h3, h4 {
 }
 
 .filter-tab.is-active {
-  background-color: var(--ink-primary);
-  border-color: var(--ink-primary);
+  background-color: var(--brand-navy);
+  border-color: var(--brand-navy);
   color: #ffffff;
 }
 
@@ -1701,6 +1737,36 @@ h1, h2, h3, h4 {
 
 .form-feedback.is-visible {
   display: block;
+}
+
+/* ==========================================================================
+   HSR Brand Mandate Ribbon (Honoring Official Business Card Banner)
+   ========================================================================== */
+.brand-mandate-ribbon {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  padding-block: 1rem;
+  border-top: 2px solid var(--brand-navy);
+}
+
+.brand-mandate-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.brand-mandate-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand-mandate-meta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* ==========================================================================
